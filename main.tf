@@ -5,8 +5,8 @@ data "aws_subnets" "available-subnets"{
     }
 }
 
-resource "aws_eks_cluster" "project-cluster" {
-  name     = "project-cluster"
+resource "aws_eks_cluster" "Shahid-cluster" {
+  name     = "Shahid-cluster"
   role_arn = aws_iam_role.example.arn
 
   vpc_config {
@@ -22,21 +22,21 @@ resource "aws_eks_cluster" "project-cluster" {
 }
 
 output "endpoint" {
-  value = aws_eks_cluster.project-cluster.endpoint
+  value = aws_eks_cluster.Shahid-cluster.endpoint
 }
 
 output "kubeconfig-certificate-authority-data" {
-  value = aws_eks_cluster.project-cluster.certificate_authority[0].data
+  value = aws_eks_cluster.Shahid-cluster.certificate_authority[0].data
 }
 
 resource "aws_eks_node_group" "node-grp" {
-  cluster_name    = aws_eks_cluster.project-cluster.name
+  cluster_name    = aws_eks_cluster.Shahid-cluster.name
   node_group_name = "pc-node-group"
   node_role_arn   = aws_iam_role.worker.arn
   subnet_ids      = data.aws_subnets.available-subnets.ids
   capacity_type   = "ON_DEMAND"
   disk_size       = "20"
-  instance_types  = ["t3.micro"]
+  instance_types  = ["m7i-flex.large"]
   labels = tomap({ env = "dev" })
 
   scaling_config {
